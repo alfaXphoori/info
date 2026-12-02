@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภูริ จันทิมา — CV</title>
+<meta name="description" content="ประวัติส่วนตัวและผลงานทางวิชาการ อาจารย์ภูริ จันทิมา สาขาวิชาวิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยกาฬสินธุ์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --paper: #ffffff;
+    --ink: #1c1f24;
+    --ink-2: #4a505a;
+    --ink-3: #7a808a;
+    --rule: #e3e1da;
+    --accent: #0f6b5c;
+    --accent-soft: #e4f1ed;
+    --ph: #9a6a00;
+    --ph-bg: #fff6dc;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111316;
+      --paper: #181b1f;
+      --ink: #e8e9ea;
+      --ink-2: #b4b8be;
+      --ink-3: #868b93;
+      --rule: #2a2e34;
+      --accent: #5cc8b2;
+      --accent-soft: #19302b;
+      --ph: #f0c35a;
+      --ph-bg: #2e2612;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111316;
+    --paper: #181b1f;
+    --ink: #e8e9ea;
+    --ink-2: #b4b8be;
+    --ink-3: #868b93;
+    --rule: #2a2e34;
+    --accent: #5cc8b2;
+    --accent-soft: #19302b;
+    --ph: #f0c35a;
+    --ph-bg: #2e2612;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.75 "IBM Plex Sans Thai", system-ui, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+  a:hover { text-decoration: underline; }
+
+  .page {
+    max-width: 920px;
+    margin: 32px auto;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 56px 64px;
+  }
+
+  /* toolbar */
+  .toolbar {
+    max-width: 920px; margin: 24px auto -16px; padding: 0 4px;
+    display: flex; justify-content: flex-end; gap: 8px;
+  }
+  .toolbar button {
+    font: 500 13px/1 "IBM Plex Sans Thai", sans-serif;
+    color: var(--ink-2); background: var(--paper);
+    border: 1px solid var(--rule); border-radius: 4px;
+    padding: 8px 12px; cursor: pointer;
+  }
+  .toolbar button:hover { color: var(--ink); border-color: var(--ink-3); }
+
+  /* header */
+  header .eyebrow {
+    font: 500 12px/1.4 "IBM Plex Mono", monospace;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3);
+    margin: 0 0 12px;
+  }
+  header h1 {
+    font-size: 36px; line-height: 1.25; font-weight: 700; margin: 0;
+    letter-spacing: -.01em;
+  }
+  header h1 .en { display: block; font-size: 18px; font-weight: 500; color: var(--ink-2); margin-top: 4px; }
+  header .role { color: var(--ink-2); margin: 16px 0 0; max-width: 62ch; }
+
+  .contact {
+    list-style: none; margin: 24px 0 0; padding: 20px 0 0;
+    border-top: 1px solid var(--rule);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px;
+    font-size: 14.5px;
+  }
+  .contact li { display: flex; gap: 12px; min-width: 0; }
+  .contact .k { flex: 0 0 76px; color: var(--ink-3); }
+  .contact .v { min-width: 0; overflow-wrap: anywhere; }
+
+  .ph {
+    color: var(--ph); background: var(--ph-bg);
+    border-radius: 3px; padding: 0 4px;
+    font-family: "IBM Plex Mono", monospace; font-size: .92em;
+  }
+
+  /* sections */
+  section {
+    display: grid; grid-template-columns: 188px 1fr; gap: 32px;
+    padding: 32px 0; border-top: 1px solid var(--rule);
+  }
+  header + section { margin-top: 32px; }
+  section > h2 {
+    margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--accent);
+  }
+  section > h2 small {
+    display: block; margin-top: 2px;
+    font: 400 11.5px/1.4 "IBM Plex Mono", monospace; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .body > :first-child { margin-top: 0; }
+  .body > :last-child { margin-bottom: 0; }
+  h3 { font-size: 15.5px; font-weight: 600; margin: 24px 0 8px; }
+
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  ul.items > li { position: relative; padding-left: 18px; margin: 0 0 12px; }
+  ul.items > li::before {
+    content: ""; position: absolute; left: 0; top: .75em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  ul.items > li:last-child { margin-bottom: 0; }
+  .lead { font-weight: 600; }
+
+  /* education */
+  .edu { display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; margin-bottom: 20px; }
+  .edu:last-child { margin-bottom: 0; }
+  .edu .deg { font-weight: 600; }
+  .edu .yr { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--ink-2); text-align: right; white-space: nowrap; }
+  .edu .inst { color: var(--ink-2); grid-column: 1 / -1; }
+
+  /* metrics */
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 8px; }
+  .metric { background: var(--accent-soft); border-radius: 4px; padding: 12px 16px; }
+  .metric .n { font: 600 26px/1.2 "IBM Plex Mono", monospace; color: var(--ink); }
+  .metric .l { font-size: 13px; color: var(--ink-2); }
+  .src { font-size: 13px; color: var(--ink-3); margin: 0 0 8px; }
+
+  /* publications */
+  ol.pubs { margin: 0; padding: 0; list-style: none; counter-reset: pub; }
+  ol.pubs li {
+    counter-increment: pub; position: relative;
+    padding-left: 36px; margin-bottom: 16px; font-size: 15px; color: var(--ink-2);
+  }
+  ol.pubs li::before {
+    content: "[" counter(pub) "]"; position: absolute; left: 0; top: 0;
+    font: 500 13px/1.75rem "IBM Plex Mono", monospace; color: var(--ink-3);
+  }
+  ol.pubs b { color: var(--ink); font-weight: 600; }
+  ol.pubs i { color: var(--ink); }
+  .cite {
+    display: inline-block; margin-left: 4px;
+    font: 500 11.5px/1.6 "IBM Plex Mono", monospace;
+    color: var(--accent); border: 1px solid currentColor; border-radius: 3px; padding: 0 6px;
+    white-space: nowrap;
+  }
+
+  /* skills */
+  dl.skills { margin: 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
+  dl.skills dt { font-weight: 600; font-size: 15px; }
+  dl.skills dd { margin: 4px 0 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .tags li {
+    font-size: 13.5px; line-height: 1.5;
+    border: 1px solid var(--rule); border-radius: 3px; padding: 2px 8px; color: var(--ink-2);
+  }
+  .note { font-size: 13.5px; color: var(--ink-3); margin-top: 6px; }
+
+  /* timeline */
+  .year { display: grid; grid-template-columns: 72px 1fr; gap: 16px; margin-bottom: 24px; }
+  .year:last-child { margin-bottom: 0; }
+  .year > .y { font: 600 15px/1.75 "IBM Plex Mono", monospace; color: var(--ink); }
+  .year ul.items > li { margin-bottom: 8px; }
+  .role-tag { color: var(--ink-3); }
+
+  footer {
+    margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--ink-3);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+
+  /* responsive */
+  @media (max-width: 760px) {
+    .page { margin: 0; border: 0; border-radius: 0; padding: 32px 16px; }
+    .toolbar { margin: 12px 0 0; padding: 0 16px; }
+    header h1 { font-size: 28px; }
+    .contact { grid-template-columns: 1fr; }
+    section { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
+    .metrics { gap: 8px; }
+    .metric { padding: 10px 12px; }
+    .metric .n { font-size: 22px; }
+    .year { grid-template-columns: 1fr; gap: 4px; }
+    .edu { grid-template-columns: 1fr; }
+    .edu .yr { text-align: left; }
+  }
+
+  /* print → clean A4 */
+  @page { size: A4; margin: 16mm 16mm; }
+  @media print {
+    :root { --bg:#fff; --paper:#fff; --ink:#000; --ink-2:#333; --ink-3:#666; --rule:#ccc; --accent:#0f6b5c; --accent-soft:#eef5f3; }
+    body { font-size: 10.5pt; line-height: 1.55; }
+    .contact { grid-template-columns: 1fr 1fr; }
+    .year { grid-template-columns: 56px 1fr; gap: 12px; }
+    .toolbar { display: none; }
+    .page { margin: 0; padding: 0; border: 0; max-width: none; }
+    section { break-inside: auto; grid-template-columns: 150px 1fr; gap: 20px; padding: 18px 0; }
+    section > h2 { break-after: avoid; }
+    ol.pubs li, .year, .edu, ul.items > li { break-inside: avoid; }
+    .ph { background: none; border: 1px dashed var(--ph); }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button type="button" id="theme-btn" aria-label="สลับโหมดสี">โหมดสี</button>
+  <button type="button" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
+</div>
+
+<main class="page">
+
+  <header>
+    <p class="eyebrow">ประวัติส่วนตัวและผลงานทางวิชาการ · Curriculum Vitae</p>
+    <h1>อาจารย์ภูริ จันทิมา <span class="en">Phoori Chantima</span></h1>
+    <p class="role">อาจารย์ประจำสาขาวิชาวิศวกรรมคอมพิวเตอร์ | นักวิจัยด้านปัญญาประดิษฐ์และอินเทอร์เน็ตของสรรพสิ่ง (AIoT) ความมั่นคงปลอดภัยเครือข่าย และวิทยาการหุ่นยนต์</p>
+
+    <ul class="contact">
+      <li><span class="k">ที่อยู่</span><span class="v">จังหวัดกาฬสินธุ์ / จังหวัดขอนแก่น ประเทศไทย</span></li>
+      <li><span class="k">Email</span><span class="v"><span class="ph">[your.email@ksu.ac.th]</span></span></li>
+      <li><span class="k">โทรศัพท์</span><span class="v"><span class="ph">[+66-XX-XXX-XXXX]</span></span></li>
+      <li><span class="k">GitHub</span><span class="v"><a href="https://github.com/alfaXphoori">github.com/alfaXphoori</a></span></li>
+      <li><span class="k">บุคลากร</span><span class="v"><a href="https://ce.ksu.ac.th/faculty">ce.ksu.ac.th/faculty</a></span></li>
+      <li><span class="k">Scholar</span><span class="v"><a href="https://scholar.google.com/citations?user=2rlWWAEAAAAJ&amp;hl=th">Google Scholar profile</a></span></li>
+    </ul>
+  </header>
+
+  <section id="position">
+    <h2>ตำแหน่งและสังกัด<small>Position</small></h2>
+    <div class="body">
+      <p><span class="lead">อาจารย์ประจำสาขาวิชาวิศวกรรมคอมพิวเตอร์</span><br>
+      คณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม มหาวิทยาลัยกาฬสินธุ์</p>
+      <ul class="items">
+        <li><span class="lead">ภาระงานสอนระดับปริญญาตรี:</span> รับผิดชอบรายวิชา วิศวกรรมหุ่นยนต์ (Robotics Engineering), ระบบสมองกลฝังตัว (Embedded Systems), เครือข่ายคอมพิวเตอร์ (Computer Networking), เทคโนโลยีดิจิทัลสำหรับงานวิศวกรรม (Digital Technologies for Engineering) และการเขียนแบบอิเล็กทรอนิกส์ (Electronic Drawing)</li>
+        <li><span class="lead">การพัฒนาหลักสูตรและปฏิบัติการวิศวกรรม:</span> ออกแบบและพัฒนาชุดปฏิบัติการทางวิศวกรรมภาคปฏิบัติ โดยประยุกต์ใช้ระบบจำลองเครือข่ายเสมือน (EVE-NG), ระบบจำลองการทำงานของหุ่นยนต์ (ROS 2) และการออกแบบวงจรไมโครคอนโทรลเลอร์</li>
+        <li><span class="lead">นักวิจัยในสังกัด:</span> ศูนย์ความเป็นเลิศด้านปัญญาประดิษฐ์ประยุกต์ (Center of Excellence in Applied Artificial Intelligence) มหาวิทยาลัยกาฬสินธุ์</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>ประวัติการศึกษา<small>Education</small></h2>
+    <div class="body">
+      <div class="edu">
+        <span class="deg">ปรัชญาดุษฎีบัณฑิต (ปร.ด.) สาขาวิชาวิศวกรรมคอมพิวเตอร์ (แบบ 1.1) — กำลังศึกษา</span>
+        <span class="yr">2569 – ปัจจุบัน</span>
+        <span class="inst">มหาวิทยาลัยขอนแก่น ประเทศไทย</span>
+      </div>
+      <div class="edu">
+        <span class="deg"><span class="ph">[ระดับปริญญาโท วุฒิการศึกษา / สาขาวิชา]</span></span>
+        <span class="yr"><span class="ph">[ปี พ.ศ.]</span></span>
+        <span class="inst"><span class="ph">[ชื่อสถาบันอุดมศึกษา]</span></span>
+      </div>
+      <div class="edu">
+        <span class="deg"><span class="ph">[ระดับปริญญาตรี วุฒิการศึกษา / สาขาวิชา]</span></span>
+        <span class="yr"><span class="ph">[ปี พ.ศ.]</span></span>
+        <span class="inst"><span class="ph">[ชื่อสถาบันอุดมศึกษา]</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <h2>ความเชี่ยวชาญและหัวข้อวิจัย<small>Research Interests</small></h2>
+    <div class="body">
+      <ul class="items">
+        <li><span class="lead">ความมั่นคงปลอดภัยเครือข่ายและการติดตามการทำงานระดับเคอร์เนล (Network Security &amp; Kernel Tracing):</span> ระบบตรวจจับการบุกรุกเครือข่าย (Intrusion Detection Systems: IDS), การเฝ้าระวังเครือข่ายด้วยเทคโนโลยี eBPF และความมั่นคงปลอดภัยของลินุกซ์เคอร์เนล (Linux Kernel Security)</li>
+        <li><span class="lead">เทคโนโลยี AIoT และการเกษตร/การเพาะเลี้ยงสัตว์น้ำอัจฉริยะ:</span> การประมวลผลที่ขอบเครือข่าย (Edge Computing), ระบบโทรมาตรตรวจวัดข้อมูลระยะไกล (Sensor Telemetry) และระบบเฝ้าระวังสิ่งแวดล้อมอัตโนมัติ</li>
+        <li><span class="lead">วิทยาการหุ่นยนต์และระบบอัตโนมัติ (Robotics &amp; Autonomous Systems):</span> หุ่นยนต์เคลื่อนที่อัตโนมัติ (Autonomous Mobile Robots: AMR), การบูรณาการระบบปฏิบัติการหุ่นยนต์ ROS 2 และความมั่นคงปลอดภัยทางเครือข่ายสำหรับระบบหุ่นยนต์</li>
+        <li><span class="lead">วิศวกรรมปัญญาประดิษฐ์ (AI Engineering):</span> เอเจนต์อัตโนมัติสำหรับการเขียนโปรแกรม (Autonomous Coding Agents) และการประสานการทำงานของแบบจำลองภาษาขนาดใหญ่แบบผสมผสาน (Hybrid LLM Orchestration)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>ผลงานวิจัยตีพิมพ์<small>Publications &amp; Research</small></h2>
+    <div class="body">
+      <div class="metrics">
+        <div class="metric"><div class="n">16</div><div class="l">การอ้างอิงทั้งหมด</div></div>
+        <div class="metric"><div class="n">2</div><div class="l">h-index</div></div>
+        <div class="metric"><div class="n">1</div><div class="l">i10-index</div></div>
+      </div>
+      <p class="src">ที่มา: Google Scholar</p>
+
+      <h3>บทความวิจัยในวารสารและงานประชุมวิชาการระดับนานาชาติ</h3>
+      <ol class="pubs">
+        <li><b>Chantima, P.</b>, Yarnguy, T., Sarawan, K., Sangmuenmao, R., Sommool, W., et al. (2025). Hybrid intelligence for field-scale soil analysis and crop advisory using embedded sensors and machine learning. <i>IEEE Access</i>, 13, 174120–174138. <span class="cite">อ้างอิง 13</span></li>
+        <li>Sarawan, K., Khumla, P., <b>Chantima, P.</b>, Sommool, W., Gonwirat, S., Yarnguy, T., et al. (2026). Clustering-Based Project-Community Similarity Matching for Area-Based Research Site Selection Using Historical Institutional Data. <i>2026 Technology and Innovation Conference (TIC)</i>, 1–5.</li>
+        <li>Khumla, P., Sarawan, K., Polpinij, J., Gonwirat, S., <b>Chantima, P.</b>, &amp; Sommool, W. (2024). Analyzing Machine Learning Techniques for Air Passenger Numbers Forecasting. <i>2024 21st International Joint Conference on Computer Science and Software Engineering</i>. <span class="cite">อ้างอิง 1</span></li>
+        <li><b>Chantima, P.</b>, Polpinit, P., &amp; Khunboa, C. (2016). A sensor node prototype for real-time rice whiteness measurement. <i>2016 13th International Joint Conference on Computer Science and Software Engineering</i>. <span class="cite">อ้างอิง 2</span></li>
+      </ol>
+
+      <h3>ต้นฉบับที่อยู่ระหว่างการพิจารณา (Manuscripts Under Review)</h3>
+      <ul class="items">
+        <li>การประเมินผลเชิงประจักษ์ของเอเจนต์อัตโนมัติสำหรับการเขียนโปรแกรม (Autonomous Coding Agents) — ยื่นเสนอตีพิมพ์ในวารสาร ACM TIST และ ACM TOSEM</li>
+      </ul>
+
+      <h3>โครงการวิจัย</h3>
+      <ul class="items">
+        <li><span class="lead">โครงการวิจัยทุ่นตรวจวัดคุณภาพน้ำอัจฉริยะด้วยเทคโนโลยี AIoT (พ.ศ. 2569):</span> ออกแบบและวิจัยระบบโทรมาตรทุ่นตรวจวัดคุณภาพน้ำอัจฉริยะสำหรับการเพาะเลี้ยงสัตว์น้ำจืด ณ เขื่อนลำปาว จังหวัดกาฬสินธุ์</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>ทักษะทางเทคนิค<small>Technical Skills</small></h2>
+    <div class="body">
+      <dl class="skills">
+        <div>
+          <dt>ภาษาโปรแกรมคอมพิวเตอร์</dt>
+          <dd><ul class="tags"><li>Go</li><li>TypeScript (Bun)</li><li>Python</li><li>C/C++</li></ul></dd>
+        </div>
+        <div>
+          <dt>ระบบสมองกลฝังตัวและฮาร์ดแวร์</dt>
+          <dd><ul class="tags"><li>ESP32 / ESP32-S3 / ESP32-C3</li><li>WT32-ETH01</li><li>KiCad (PCB Schematic &amp; Layout)</li><li>Wokwi</li><li>ThingsBoard Cloud</li></ul></dd>
+        </div>
+        <div>
+          <dt>วิทยาการหุ่นยนต์และระบบจำลอง</dt>
+          <dd><ul class="tags"><li>ROS 2</li><li>Autonomous Mobile Robots (AMR)</li><li>CI Workflows</li></ul></dd>
+        </div>
+        <div>
+          <dt>เครือข่ายคอมพิวเตอร์และความมั่นคงปลอดภัยไซเบอร์</dt>
+          <dd><ul class="tags"><li>eBPF</li><li>EVE-NG</li><li>Penetration Testing / Offensive Security</li></ul>
+          <p class="note">ผ่านการอบรมเชิงปฏิบัติการ NCSA MOOC หลักสูตรเตรียมความพร้อมสู่มาตรฐาน OSCP</p></dd>
+        </div>
+        <div>
+          <dt>เว็บแอปพลิเคชัน คลาวด์ และ DevOps</dt>
+          <dd><ul class="tags"><li>Next.js</li><li>Three.js</li><li>Docker</li><li>Podman</li><li>GitHub Actions</li></ul></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="service">
+    <h2>บริการวิชาการและวิทยากร<small>Academic Service</small></h2>
+    <div class="body">
+      <div class="year">
+        <div class="y">2569</div>
+        <ul class="items">
+          <li><span class="role-tag">หัวหน้าโครงการ:</span> ค่ายพัฒนาทักษะด้านอินเทอร์เน็ตในทุกสิ่งและหุ่นยนต์ (IoT and Robotics Camp)</li>
+          <li><span class="role-tag">วิทยากร:</span> โครงการ Innovation For Thai Education</li>
+          <li><span class="role-tag">วิทยากร:</span> โครงการศูนย์ความเป็นเลิศทางด้านปัญญาประดิษฐ์ประยุกต์</li>
+          <li><span class="role-tag">วิทยากร:</span> โครงการพัฒนาทักษะหุ่นยนต์และปัญญาประดิษฐ์ (AI Robotics Camp)</li>
+          <li><span class="role-tag">วิทยากรและผู้จัดโครงการ:</span> ค่ายส่งเสริมทักษะสะเต็มศึกษาด้านปัญญาประดิษฐ์และวิทยาการหุ่นยนต์ (AI &amp; Robotics STEM Camp) สำหรับนักเรียนโรงเรียนทรายทองวิทยา ณ มหาวิทยาลัยกาฬสินธุ์</li>
+        </ul>
+      </div>
+      <div class="year">
+        <div class="y">2568</div>
+        <ul class="items">
+          <li><span class="role-tag">วิทยากรอบรมเชิงปฏิบัติการ:</span> หลักสูตรการประยุกต์ใช้ AI เพื่อการศึกษาและเรียนรู้ (Gen AI for Education)</li>
+          <li><span class="role-tag">วิทยากรอบรมเชิงปฏิบัติการ:</span> หลักสูตรหุ่นยนต์ AI เบื้องต้น เรียนรู้การควบคุมและการเขียนโปรแกรม (AI Robotics and Programming Basics)</li>
+          <li><span class="role-tag">วิทยากรอบรมเชิงปฏิบัติการ:</span> หลักสูตรการเรียนรู้และประยุกต์ใช้โมเดลภาษาขนาดใหญ่ (Applying Large Language Models)</li>
+          <li><span class="role-tag">วิทยากร:</span> การอบรมการออกแบบวงจรอิเล็กทรอนิกส์ด้วยคอมพิวเตอร์</li>
+          <li><span class="role-tag">วิทยากร:</span> โครงการค่ายนวัตกรรมน้อยทางด้านเทคโนโลยีและไอโอที</li>
+        </ul>
+      </div>
+      <div class="year">
+        <div class="y">2567</div>
+        <ul class="items">
+          <li><span class="role-tag">วิทยากร:</span> โครงการออกแบบระบบอินเทอร์เน็ตในทุกสิ่ง (IoT) ขั้นพื้นฐาน</li>
+          <li><span class="role-tag">วิทยากร:</span> โครงการการออกแบบวงจรอิเล็กทรอนิกส์ด้วยคอมพิวเตอร์</li>
+          <li><span class="role-tag">วิทยากร:</span> หลักสูตรการนำเสนอข้อมูลด้วย Google Data Studio</li>
+          <li><span class="role-tag">วิทยากร:</span> การอบรมการประยุกต์ใช้ปัญญาประดิษฐ์และอินเทอร์เน็ตของสรรพสิ่ง (AI-IoT)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <h2>ประกาศนียบัตรและโครงการระดับชาติ<small>Certificates</small></h2>
+    <div class="body">
+      <ul class="items">
+        <li><span class="lead">ผู้เข้าร่วมโครงการพัฒนาศักยภาพระดับชาติ:</span> โครงการ Super AI Engineer Season 6 (สมาคมปัญญาประดิษฐ์ประเทศไทย: AIAT) และโครงการ DIGI Data Camp Season 5 (สำนักงานพัฒนารัฐบาลดิจิทัล: DGA)</li>
+        <li><span class="lead">ประกาศนียบัตรและการฝึกอบรม:</span> หลักสูตรฝึกอบรมเชิงปฏิบัติการด้านความมั่นคงปลอดภัยไซเบอร์เชิงรุก (เส้นทางมาตรฐาน OSCP, สถาบันวิชาการความมั่นคงปลอดภัยไซเบอร์แห่งชาติ: NCSA MOOC)</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>ภูริ จันทิมา · Phoori Chantima</span>
+    <span>ปรับปรุงล่าสุด ธันวาคม 2569</span>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement, key = "cv-theme";
+    try { var s = localStorage.getItem(key); if (s) root.setAttribute("data-theme", s); } catch (e) {}
+    document.getElementById("theme-btn").addEventListener("click", function () {
+      var cur = root.getAttribute("data-theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var next = cur === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem(key, next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
