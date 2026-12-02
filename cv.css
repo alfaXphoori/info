@@ -10,11 +10,15 @@
   color-scheme: light;
 }
 
-/* Icons: Lucide (lucide.dev), ISC License */
+/* Icons: Lucide (lucide.dev, ISC) & Simple Icons (simpleicons.org, CC0) */
 * { box-sizing: border-box; }
 .ico {
   width: 1em; height: 1em; flex: none; vertical-align: -0.14em;
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.ico-brand {
+  width: 1em; height: 1em; flex: none;
+  fill: currentColor; stroke: none;
 }
 .contact .k { display: inline-flex; align-items: flex-start; gap: 7px; }
 .contact .k .ico { width: 15px; height: 15px; margin-top: .32em; color: var(--accent); }
@@ -170,15 +174,33 @@ ol.pubs.th i { font-style: normal; }
 }
 
 /* skills */
-dl.skills { margin: 0; display: grid; grid-template-columns: 1fr; gap: 16px; }
-dl.skills dt { font-weight: 600; font-size: 15px; }
-dl.skills dd { margin: 4px 0 0; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.tags li {
-  font-size: 13.5px; line-height: 1.5;
-  border: 1px solid var(--rule); border-radius: 3px; padding: 2px 8px; color: var(--ink-2);
+dl.skills { margin: 0; display: grid; grid-template-columns: 1fr; gap: 20px; }
+dl.skills dt {
+  font-weight: 600; font-size: 15px; line-height: 1.45;
+  display: flex; align-items: flex-start; gap: 7px;
 }
-.note { font-size: 13.5px; color: var(--ink-3); margin-top: 6px; }
+dl.skills dt .ico { width: 15px; height: 15px; margin-top: .22em; color: var(--accent); }
+dl.skills dd { margin: 7px 0 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 0; padding: 0; }
+.tags li {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0;
+  font-size: 13.5px; line-height: 1.45; color: var(--ink-2);
+  background: #faf9f6; border: 1px solid var(--rule); border-radius: 4px;
+  padding: 3px 9px 3px 7px;
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+.tags .ico, .tags .ico-brand {
+  vertical-align: 0; color: var(--ink-3);
+  transition: color .2s, opacity .2s;
+}
+.tags .ico { width: 14px; height: 14px; stroke-width: 1.9; opacity: .92; }
+.tags .ico-brand { width: 13px; height: 13px; opacity: .78; }
+.tags .ico-brand.is-wide { width: 15px; height: 15px; }
+.note {
+  font-size: 13.5px; line-height: 1.55; color: var(--ink-3);
+  margin: 9px 0 0; display: flex; align-items: flex-start; gap: 6px;
+}
+.note .ico { width: 14px; height: 14px; margin-top: .26em; color: var(--accent); opacity: .9; }
 
 /* timeline */
 .year { display: grid; grid-template-columns: 72px 1fr; gap: 16px; margin-bottom: 24px; }
@@ -220,6 +242,9 @@ footer {
   .year { grid-template-columns: 1fr; gap: 4px; }
   .edu { grid-template-columns: 1fr; }
   .edu .yr { text-align: left; }
+  dl.skills { gap: 18px; }
+  .tags { gap: 6px; }
+  .tags li { font-size: 13px; padding: 3px 8px 3px 6.5px; }
 }
 
 /* print → clean A4 */
@@ -247,6 +272,19 @@ footer {
   section > h2 { position: static; }
   .contact a[href*="scholar"]::after { content: " (scholar.google.com/citations?user=2rlWWAEAAAAJ)"; font-size: 9pt; color: var(--ink-3); }
   a { color: inherit; }
+  dl.skills { gap: 11px; }
+  dl.skills > div { break-inside: avoid; }
+  dl.skills dd { margin-top: 5px; }
+  .tags { gap: 5px; }
+  .tags li {
+    font-size: 9pt; line-height: 1.4; background: transparent;
+    padding: 1.5px 7px 1.5px 5.5px; gap: 4.5px; border-radius: 3px;
+  }
+  .tags .ico { width: 11px; height: 11px; color: var(--ink-2); opacity: .88; }
+  .tags .ico-brand { width: 10.5px; height: 10.5px; color: var(--ink-2); opacity: .78; }
+  .tags .ico-brand.is-wide { width: 12.5px; height: 12.5px; }
+  .note { font-size: 9pt; margin-top: 6px; }
+  .note .ico { width: 11.5px; height: 11.5px; }
 }
 
 /* ───────── motion ───────── */
@@ -291,8 +329,10 @@ footer {
 .no-anim .reveal, .no-anim .reveal .stagger { opacity: 1 !important; transform: none !important; }
 
 /* hover feedback */
-.tags li { transition: border-color .2s, color .2s; }
-.tags li:hover { border-color: var(--ink-3); color: var(--ink); }
+@media (hover: hover) {
+  .tags li:hover { border-color: rgba(15,107,92,.35); background: #f3f8f6; color: var(--ink); }
+  .tags li:hover .ico, .tags li:hover .ico-brand { color: var(--accent); opacity: 1; }
+}
 ol.pubs li { transition: box-shadow .25s; }
 ol.pubs li:hover { box-shadow: inset 2px 0 0 var(--accent); }
 .toolbar a, .toolbar button { transition: color .2s, border-color .2s, transform .2s; }
