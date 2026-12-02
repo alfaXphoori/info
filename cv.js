@@ -1,9 +1,73 @@
-// CV page motion: scroll reveal, staggered items, section-nav highlight, scroll progress.
+// CV page interactions: theme toggle, copy email, scroll reveal, section-nav highlight, scroll progress, back-to-top.
 // Content is fully visible without this script (the "js" class gates the hidden state).
 (function () {
   var root = document.documentElement;
+  var isThai = (root.lang || "").toLowerCase().indexOf("th") === 0;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasIO = "IntersectionObserver" in window;
+
+  // Theme toggle (dark / light)
+  var themeBtn = document.querySelector(".theme-btn");
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    var isDark = root.dataset.theme === "dark";
+    themeBtn.setAttribute("aria-pressed", String(isDark));
+    themeBtn.setAttribute(
+      "title",
+      isThai
+        ? (isDark ? "เปลี่ยนเป็นโหมดสว่าง" : "เปลี่ยนเป็นโหมดมืด")
+        : (isDark ? "Switch to light mode" : "Switch to dark mode")
+    );
+  }
+  if (themeBtn) {
+    syncThemeBtn();
+    themeBtn.addEventListener("click", function () {
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("cv-theme", next); } catch (e) {}
+      syncThemeBtn();
+    });
+  }
+
+  // One-click copy email buttons
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        resolve();
+      } catch (err) {
+        reject(err);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    });
+  }
+  document.querySelectorAll(".copy-btn[data-copy]").forEach(function (btn) {
+    var timer;
+    var defaultTitle = btn.getAttribute("title") || "";
+    btn.addEventListener("click", function () {
+      var value = btn.getAttribute("data-copy");
+      copyText(value).then(function () {
+        btn.classList.add("is-copied");
+        btn.setAttribute("title", isThai ? "คัดลอกแล้ว" : "Copied");
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove("is-copied");
+          btn.setAttribute("title", defaultTitle);
+        }, 1600);
+      }).catch(function () {});
+    });
+  });
 
   // Stagger index for header contact rows
   document.querySelectorAll(".contact li").forEach(function (el, i) {
@@ -71,23 +135,40 @@
     sections.forEach(show);
   });
 
-  // Scroll progress bar
+  // Scroll progress bar & back-to-top button
+  var bar = null;
   if (!reduce) {
-    var bar = document.createElement("div");
+    bar = document.createElement("div");
     bar.className = "progress";
     bar.setAttribute("aria-hidden", "true");
     document.body.appendChild(bar);
-    var ticking = false;
-    function update() {
-      var max = root.scrollHeight - root.clientHeight;
-      bar.style.transform = "scaleX(" + (max > 0 ? root.scrollTop / max : 0) + ")";
-      ticking = false;
-    }
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
   }
+
+  var topBtn = document.createElement("button");
+  topBtn.type = "button";
+  topBtn.className = "to-top";
+  topBtn.setAttribute("aria-label", isThai ? "กลับขึ้นด้านบน" : "Back to top");
+  topBtn.setAttribute("title", isThai ? "กลับขึ้นด้านบน" : "Back to top");
+  topBtn.innerHTML = '<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>';
+  topBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+  document.body.appendChild(topBtn);
+
+  var ticking = false;
+  function updateScroll() {
+    var y = root.scrollTop || document.body.scrollTop || 0;
+    if (bar) {
+      var max = root.scrollHeight - root.clientHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+    }
+    topBtn.classList.toggle("show", y > 480);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); }
+  }, { passive: true });
+  updateScroll();
 
   window.cvReady = true;
 })();
