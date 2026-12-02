@@ -10,21 +10,29 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="cv.css">
 <link rel="alternate" hreflang="en" href="en/">
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.cvReady)document.documentElement.classList.add("no-anim")},2500);</script>
 </head>
 <body>
 
 <div class="toolbar">
   <a href="en/" lang="en" hreflang="en">English</a>
-  <button type="button" id="theme-btn" aria-label="สลับโหมดสี">โหมดสี</button>
   <button type="button" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
 </div>
 
 <main class="page">
 
   <header>
-    <p class="eyebrow">ประวัติส่วนตัวและผลงานทางวิชาการ · Curriculum Vitae</p>
-    <h1>อาจารย์ภูริ จันทิมา <span class="en">Phoori Chantima</span></h1>
-    <p class="role">อาจารย์ประจำสาขาวิชาวิศวกรรมคอมพิวเตอร์ | นักวิจัยด้านปัญญาประดิษฐ์และอินเทอร์เน็ตของสรรพสิ่ง (AIoT) ความมั่นคงปลอดภัยเครือข่าย และวิทยาการหุ่นยนต์</p>
+    <div class="hero">
+      <div class="hero-text">
+      <p class="eyebrow">ประวัติส่วนตัวและผลงานทางวิชาการ · Curriculum Vitae</p>
+      <h1>อาจารย์ภูริ จันทิมา <span class="en">Phoori Chantima</span></h1>
+      <p class="role">อาจารย์ประจำสาขาวิชาวิศวกรรมคอมพิวเตอร์ | นักวิจัยด้านปัญญาประดิษฐ์และอินเทอร์เน็ตของสรรพสิ่ง (AIoT) ความมั่นคงปลอดภัยเครือข่าย และวิทยาการหุ่นยนต์</p>
+      </div>
+      <picture class="avatar">
+        <source srcset="img/alfa.webp" type="image/webp">
+        <img src="img/alfa.png" alt="รูปถ่าย ภูริ จันทิมา" width="160" height="160">
+      </picture>
+    </div>
 
     <ul class="contact">
       <li><span class="k">ที่อยู่</span><span class="v">มหาวิทยาลัยกาฬสินธุ์ จังหวัดกาฬสินธุ์ ประเทศไทย</span></li>
@@ -190,18 +198,6 @@
   </footer>
 </main>
 
-<script>
-  (function () {
-    var root = document.documentElement, key = "cv-theme";
-    try { var s = localStorage.getItem(key); if (s) root.setAttribute("data-theme", s); } catch (e) {}
-    document.getElementById("theme-btn").addEventListener("click", function () {
-      var cur = root.getAttribute("data-theme") ||
-        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      var next = cur === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem(key, next); } catch (e) {}
-    });
-  })();
-</script>
+<script src="cv.js" defer></script>
 </body>
 </html>

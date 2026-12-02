@@ -10,21 +10,29 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../cv.css">
 <link rel="alternate" hreflang="th" href="../">
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.cvReady)document.documentElement.classList.add("no-anim")},2500);</script>
 </head>
 <body>
 
 <div class="toolbar">
   <a href="../" lang="th" hreflang="th">ภาษาไทย</a>
-  <button type="button" id="theme-btn" aria-label="Toggle color theme">Theme</button>
   <button type="button" onclick="window.print()">Print / Save PDF</button>
 </div>
 
 <main class="page">
 
   <header>
-    <p class="eyebrow">Curriculum Vitae</p>
-    <h1>Phoori Chantima <span class="en" lang="th">ภูริ จันทิมา</span></h1>
-    <p class="role">Lecturer in Computer Engineering | Researcher in Artificial Intelligence of Things (AIoT), Network Security, and Robotics</p>
+    <div class="hero">
+      <div class="hero-text">
+      <p class="eyebrow">Curriculum Vitae</p>
+      <h1>Phoori Chantima <span class="en" lang="th">ภูริ จันทิมา</span></h1>
+      <p class="role">Lecturer in Computer Engineering | Researcher in Artificial Intelligence of Things (AIoT), Network Security, and Robotics</p>
+      </div>
+      <picture class="avatar">
+        <source srcset="../img/alfa.webp" type="image/webp">
+        <img src="../img/alfa.png" alt="Photo of Phoori Chantima" width="160" height="160">
+      </picture>
+    </div>
 
     <ul class="contact">
       <li><span class="k">Location</span><span class="v">Kalasin University, Kalasin, Thailand</span></li>
@@ -190,18 +198,6 @@
   </footer>
 </main>
 
-<script>
-  (function () {
-    var root = document.documentElement, key = "cv-theme";
-    try { var s = localStorage.getItem(key); if (s) root.setAttribute("data-theme", s); } catch (e) {}
-    document.getElementById("theme-btn").addEventListener("click", function () {
-      var cur = root.getAttribute("data-theme") ||
-        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      var next = cur === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem(key, next); } catch (e) {}
-    });
-  })();
-</script>
+<script src="../cv.js" defer></script>
 </body>
 </html>
