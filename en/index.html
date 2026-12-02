@@ -15,8 +15,11 @@
 <body>
 
 <div class="toolbar">
-  <a href="../" lang="th" hreflang="th">ภาษาไทย</a>
-  <button type="button" onclick="window.print()">Print / Save PDF</button>
+  <nav class="secnav" aria-label="Sections"><a href="#education">Education</a><a href="#interests">Research</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#service">Service</a></nav>
+  <div class="tb-actions">
+    <a href="../" lang="th" hreflang="th">ภาษาไทย</a>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
 </div>
 
 <main class="page">
@@ -24,13 +27,13 @@
   <header>
     <div class="hero">
       <div class="hero-text">
-      <p class="eyebrow">Curriculum Vitae</p>
+      <p class="eyebrow"><span class="lat">Curriculum Vitae</span></p>
       <h1>Phoori Chantima <span class="en" lang="th">ภูริ จันทิมา</span></h1>
       <p class="role">Lecturer in Computer Engineering | Researcher in Artificial Intelligence of Things (AIoT), Network Security, and Robotics</p>
       </div>
       <picture class="avatar">
-        <source srcset="../img/alfa.webp" type="image/webp">
-        <img src="../img/alfa.png" alt="Photo of Phoori Chantima" width="160" height="160">
+        <source srcset="../img/phoori.webp" type="image/webp">
+        <img src="../img/phoori.jpg" alt="Photo of Phoori Chantima" width="160" height="160">
       </picture>
     </div>
 
@@ -51,7 +54,6 @@
       Faculty of Engineering and Industrial Technology, Kalasin University</p>
       <ul class="items">
         <li><span class="lead">Undergraduate teaching:</span> Robotics Engineering, Embedded Systems, Computer Networking, Digital Technologies for Engineering, and Electronic Drawing</li>
-        <li><span class="lead">Curriculum and laboratory development:</span> Designed and developed hands-on engineering laboratory modules using virtual network emulation (EVE-NG), robot simulation (ROS 2), and microcontroller circuit design</li>
         <li><span class="lead">Affiliated researcher:</span> Center of Excellence in Applied Artificial Intelligence, Kalasin University</li>
       </ul>
     </div>
@@ -61,7 +63,7 @@
     <h2>Education<small>Degrees</small></h2>
     <div class="body">
       <div class="edu">
-        <span class="deg">Ph.D. in Computer Engineering (Plan 1.1) — in progress</span>
+        <span class="deg">Ph.D. in Computer Engineering — in progress</span>
         <span class="yr">2026 – present</span>
         <span class="inst">Khon Kaen University, Thailand</span>
       </div>
@@ -102,7 +104,7 @@
       </ol>
 
       <h3>National Journal and Conference Papers (in Thai)</h3>
-      <ol class="pubs" style="counter-reset: pub 4">
+      <ol class="pubs cont">
         <li>Khumla, P., Pansap, W., <b>Chantima, P.</b>, &amp; Sarawan, K. (2023). Reducing the thesis borrowing and returning process time using Google applications. <i>Maejo Information Technology and Innovation Journal</i>, 9(1). Maejo University. <span class="cite">TCI</span></li>
         <li><b>Chantima, P.</b>, Sripongchai, T., Yompa, A., Yankai, T., Sarawan, K., Sarathong, A., &amp; Sangmuenmao, R. (2023). Development of a game-based learning medium for fire evacuation. <i>14th Conference on Engineering, Science, Technology and Architecture</i>, August 25, 2023, Kalasin University, 606–612.</li>
         <li>Sangmuenmao, R., <b>Chantima, P.</b>, &amp; Khamprathueang, M. (2019). Development of a waste collection routing system using smart bins. <i>The First National and International Conference of Kalasin University 2019</i>, July 15–16, 2019, Kalasin University, 154–160.</li>
@@ -112,10 +114,20 @@
       <ul class="items">
         <li>An empirical evaluation of autonomous coding agents — submitted to ACM TIST and ACM TOSEM</li>
       </ul>
+    </div>
+  </section>
 
-      <h3>Research Projects</h3>
-      <ul class="items">
-        <li><span class="lead">Smart AIoT Water-Quality Monitoring Buoy (2026):</span> Design and research of a telemetry-based smart buoy for monitoring water quality in freshwater aquaculture at Lam Pao Dam, Kalasin Province</li>
+  <section id="projects">
+    <h2>Research Projects<small>Projects</small></h2>
+    <div class="body">
+      <ul class="items projects">
+        <li><span class="lead">AI-Powered Intelligent Robot for Monitoring and Managing Fish Pond Environments</span> <span class="badge is-lead">Project Leader</span></li>
+        <li><span class="lead">Smart AIoT Water-Quality Monitoring Buoy (2026)</span> <span class="badge">Co-researcher</span><span class="desc">Design and research of a telemetry-based smart buoy for monitoring water quality in freshwater aquaculture at Lam Pao Dam, Kalasin Province</span></li>
+        <li><span class="lead">Data Analytics System for Decision Support in Area-Based Research Projects of Kalasin University</span> <span class="badge">Co-researcher</span></li>
+        <li><span class="lead">Development of a Prototype AI Platform for Automated Analysis of Canine Blood Smears to Screen for Tick-Borne Infectious Diseases</span> <span class="badge">Co-researcher</span></li>
+        <li><span class="lead">AI-Driven Smart Tourism Platform for Strengthening the Grassroots Economy and Sustainable Tourism in Kalasin</span> <span class="badge">Co-researcher</span></li>
+        <li><span class="lead">Research and Development of an AI-Powered Seamless Omnichannel Smart Education Service Platform with 24-Hour Automated Service Kiosks</span> <span class="badge">Co-researcher</span></li>
+        <li><span class="lead">Valuing AI-Derived Demand Signals from the Voice of the Consumer for Production Planning in Local Textile Community Enterprises</span> <span class="badge">Co-researcher</span></li>
       </ul>
     </div>
   </section>
@@ -150,35 +162,41 @@
   </section>
 
   <section id="service">
-    <h2>Academic Service<small>Invited Speaker</small></h2>
+    <h2>Academic Service<small>Talks &amp; Leadership</small></h2>
     <div class="body">
       <div class="year">
         <div class="y">2026</div>
         <ul class="items">
-          <li><span class="role-tag">Project Leader:</span> IoT and Robotics Camp</li>
-          <li><span class="role-tag">Speaker:</span> Innovation For Thai Education</li>
-          <li><span class="role-tag">Speaker:</span> Center of Excellence in Applied Artificial Intelligence program</li>
-          <li><span class="role-tag">Speaker:</span> AI Robotics Camp</li>
-          <li><span class="role-tag">Speaker and Organizer:</span> AI &amp; Robotics STEM Camp for students of Sai Thong Witthaya School, held at Kalasin University</li>
+          <li>IoT and Robotics Camp <span class="badge is-lead">Project Leader</span></li>
+          <li>Innovation For Thai Education <span class="badge">Speaker</span></li>
+          <li>Center of Excellence in Applied Artificial Intelligence program <span class="badge">Speaker</span></li>
+          <li>AI Robotics Camp <span class="badge">Speaker</span></li>
+          <li>AI &amp; Robotics STEM Camp for students of Sai Thong Witthaya School, held at Kalasin University <span class="badge is-lead">Speaker and Organizer</span></li>
         </ul>
       </div>
       <div class="year">
         <div class="y">2025</div>
         <ul class="items">
-          <li><span class="role-tag">Workshop Speaker:</span> Gen AI for Education</li>
-          <li><span class="role-tag">Workshop Speaker:</span> AI Robotics and Programming Basics</li>
-          <li><span class="role-tag">Workshop Speaker:</span> Applying Large Language Models</li>
-          <li><span class="role-tag">Speaker:</span> Computer-Aided Electronic Circuit Design training</li>
-          <li><span class="role-tag">Speaker:</span> Young Innovators Camp on Technology and IoT</li>
+          <li>Gen AI for Education <span class="badge">Workshop Speaker</span></li>
+          <li>AI Robotics and Programming Basics <span class="badge">Workshop Speaker</span></li>
+          <li>Applying Large Language Models <span class="badge">Workshop Speaker</span></li>
+          <li>Computer-Aided Electronic Circuit Design training <span class="badge">Speaker</span></li>
+          <li>Young Innovators Camp on Technology and IoT <span class="badge">Speaker</span></li>
         </ul>
       </div>
       <div class="year">
         <div class="y">2024</div>
         <ul class="items">
-          <li><span class="role-tag">Speaker:</span> Fundamentals of IoT System Design</li>
-          <li><span class="role-tag">Speaker:</span> Computer-Aided Electronic Circuit Design</li>
-          <li><span class="role-tag">Speaker:</span> Data Presentation with Google Data Studio</li>
-          <li><span class="role-tag">Speaker:</span> Applying Artificial Intelligence and the Internet of Things (AI-IoT)</li>
+          <li>Fundamentals of IoT System Design <span class="badge">Speaker</span></li>
+          <li>Computer-Aided Electronic Circuit Design <span class="badge">Speaker</span></li>
+          <li>Data Presentation with Google Data Studio <span class="badge">Speaker</span></li>
+          <li>Applying Artificial Intelligence and the Internet of Things (AI-IoT) <span class="badge">Speaker</span></li>
+        </ul>
+      </div>
+      <div class="year">
+        <div class="y">2023</div>
+        <ul class="items">
+          <li>Robotics, Artificial Intelligence and Internet of Things Innovation Technology Competition 2023 <span class="badge is-lead">Team Leader</span></li>
         </ul>
       </div>
     </div>

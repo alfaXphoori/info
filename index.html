@@ -15,8 +15,11 @@
 <body>
 
 <div class="toolbar">
-  <a href="en/" lang="en" hreflang="en">English</a>
-  <button type="button" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
+  <nav class="secnav" aria-label="สารบัญ"><a href="#education">การศึกษา</a><a href="#interests">หัวข้อวิจัย</a><a href="#publications">ผลงานตีพิมพ์</a><a href="#projects">โครงการวิจัย</a><a href="#skills">ทักษะ</a><a href="#service">บริการวิชาการ</a></nav>
+  <div class="tb-actions">
+    <a href="en/" lang="en" hreflang="en">English</a>
+    <button type="button" class="print-btn" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
+  </div>
 </div>
 
 <main class="page">
@@ -24,13 +27,13 @@
   <header>
     <div class="hero">
       <div class="hero-text">
-      <p class="eyebrow">ประวัติส่วนตัวและผลงานทางวิชาการ · Curriculum Vitae</p>
+      <p class="eyebrow">ประวัติส่วนตัวและผลงานทางวิชาการ · <span class="lat" lang="en">Curriculum Vitae</span></p>
       <h1>อาจารย์ภูริ จันทิมา <span class="en">Phoori Chantima</span></h1>
       <p class="role">อาจารย์ประจำสาขาวิชาวิศวกรรมคอมพิวเตอร์ | นักวิจัยด้านปัญญาประดิษฐ์และอินเทอร์เน็ตของสรรพสิ่ง (AIoT) ความมั่นคงปลอดภัยเครือข่าย และวิทยาการหุ่นยนต์</p>
       </div>
       <picture class="avatar">
-        <source srcset="img/alfa.webp" type="image/webp">
-        <img src="img/alfa.png" alt="รูปถ่าย ภูริ จันทิมา" width="160" height="160">
+        <source srcset="img/phoori.webp" type="image/webp">
+        <img src="img/phoori.jpg" alt="รูปถ่าย ภูริ จันทิมา" width="160" height="160">
       </picture>
     </div>
 
@@ -51,7 +54,6 @@
       คณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม มหาวิทยาลัยกาฬสินธุ์</p>
       <ul class="items">
         <li><span class="lead">ภาระงานสอนระดับปริญญาตรี:</span> รับผิดชอบรายวิชา วิศวกรรมหุ่นยนต์ (Robotics Engineering), ระบบสมองกลฝังตัว (Embedded Systems), เครือข่ายคอมพิวเตอร์ (Computer Networking), เทคโนโลยีดิจิทัลสำหรับงานวิศวกรรม (Digital Technologies for Engineering) และการเขียนแบบอิเล็กทรอนิกส์ (Electronic Drawing)</li>
-        <li><span class="lead">การพัฒนาหลักสูตรและปฏิบัติการวิศวกรรม:</span> ออกแบบและพัฒนาชุดปฏิบัติการทางวิศวกรรมภาคปฏิบัติ โดยประยุกต์ใช้ระบบจำลองเครือข่ายเสมือน (EVE-NG), ระบบจำลองการทำงานของหุ่นยนต์ (ROS 2) และการออกแบบวงจรไมโครคอนโทรลเลอร์</li>
         <li><span class="lead">นักวิจัยในสังกัด:</span> ศูนย์ความเป็นเลิศด้านปัญญาประดิษฐ์ประยุกต์ (Center of Excellence in Applied Artificial Intelligence) มหาวิทยาลัยกาฬสินธุ์</li>
       </ul>
     </div>
@@ -61,7 +63,7 @@
     <h2>ประวัติการศึกษา<small>Education</small></h2>
     <div class="body">
       <div class="edu">
-        <span class="deg">ปรัชญาดุษฎีบัณฑิต (ปร.ด.) สาขาวิชาวิศวกรรมคอมพิวเตอร์ (แบบ 1.1) — กำลังศึกษา</span>
+        <span class="deg">ปรัชญาดุษฎีบัณฑิต (ปร.ด.) สาขาวิชาวิศวกรรมคอมพิวเตอร์ — กำลังศึกษา</span>
         <span class="yr">2569 – ปัจจุบัน</span>
         <span class="inst">มหาวิทยาลัยขอนแก่น ประเทศไทย</span>
       </div>
@@ -102,7 +104,7 @@
       </ol>
 
       <h3>บทความวิจัยระดับชาติ (วารสาร TCI และการประชุมวิชาการระดับชาติ)</h3>
-      <ol class="pubs" style="counter-reset: pub 4">
+      <ol class="pubs cont th">
         <li>พรศิริ คำหล้า, วรากร ปั้นทรัพย์, <b>ภูริ จันทิมา</b> และกำธร สารวรรณ. (2566). การลดเวลากระบวนการยืมคืนเล่มปริญญานิพนธ์โดยประยุกต์ใช้กูเกิลแอพลิเคชัน. <i>วารสารแม่โจ้เทคโนโลยีสารสนเทศและนวัตกรรม</i>, 9(1). มหาวิทยาลัยแม่โจ้. <span class="cite">TCI</span></li>
         <li><b>ภูริ จันทิมา</b>, ฐิตากร ศรีพงษ์ชัย, อมรเทพ ยมภา, ธนกร ญานกาย, กำธร สารวรรณ, อธิชัย สารทอง และรณชัย สังหมื่นเม้า. (2566). การพัฒนาสื่อการเรียนรู้สำหรับการหนีไฟโดยใช้เกม. <i>การประชุมวิชาการวิศวกรรมศาสตร์ วิทยาศาสตร์ เทคโนโลยี และสถาปัตยกรรมศาสตร์ ครั้งที่ 14</i>, 25 สิงหาคม 2566, มหาวิทยาลัยกาฬสินธุ์, 606–612.</li>
         <li>รณชัย สังหมื่นเม้า, <b>ภูริ จันทิมา</b> และมานพ คำประเทือง. (2562). การพัฒนาระบบจัดเส้นทางการจัดเก็บขยะด้วยถังขยะอัจฉริยะ. <i>The First National and International Conference of Kalasin University 2019</i>, 15–16 กรกฎาคม 2562, มหาวิทยาลัยกาฬสินธุ์, 154–160.</li>
@@ -112,10 +114,20 @@
       <ul class="items">
         <li>การประเมินผลเชิงประจักษ์ของเอเจนต์อัตโนมัติสำหรับการเขียนโปรแกรม (Autonomous Coding Agents) — ยื่นเสนอตีพิมพ์ในวารสาร ACM TIST และ ACM TOSEM</li>
       </ul>
+    </div>
+  </section>
 
-      <h3>โครงการวิจัย</h3>
-      <ul class="items">
-        <li><span class="lead">โครงการวิจัยทุ่นตรวจวัดคุณภาพน้ำอัจฉริยะด้วยเทคโนโลยี AIoT (พ.ศ. 2569):</span> ออกแบบและวิจัยระบบโทรมาตรทุ่นตรวจวัดคุณภาพน้ำอัจฉริยะสำหรับการเพาะเลี้ยงสัตว์น้ำจืด ณ เขื่อนลำปาว จังหวัดกาฬสินธุ์</li>
+  <section id="projects">
+    <h2>โครงการวิจัย<small>Research Projects</small></h2>
+    <div class="body">
+      <ul class="items projects">
+        <li><span class="lead">หุ่นยนต์อัจฉริยะสำหรับตรวจวัดและจัดการสิ่งแวดล้อมบ่อปลาโดยใช้ปัญญาประดิษฐ์</span> <span class="badge is-lead">หัวหน้าโครงการ</span></li>
+        <li><span class="lead">โครงการวิจัยทุ่นตรวจวัดคุณภาพน้ำอัจฉริยะด้วยเทคโนโลยี AIoT (พ.ศ. 2569)</span> <span class="badge">ผู้ร่วมโครงการ</span><span class="desc">ออกแบบและวิจัยระบบโทรมาตรทุ่นตรวจวัดคุณภาพน้ำอัจฉริยะสำหรับการเพาะเลี้ยงสัตว์น้ำจืด ณ เขื่อนลำปาว จังหวัดกาฬสินธุ์</span></li>
+        <li><span class="lead">ระบบวิเคราะห์ข้อมูลเพื่อการตัดสินใจในการดำเนินโครงการวิจัยเชิงพื้นที่ของมหาวิทยาลัยกาฬสินธุ์</span> <span class="badge">ผู้ร่วมโครงการ</span></li>
+        <li><span class="lead">การพัฒนาแพลตฟอร์มปัญญาประดิษฐ์ต้นแบบสำหรับการวิเคราะห์ฟิล์มเลือดสุนัขเพื่อการคัดกรองโรคติดเชื้อจากเห็บโดยอัตโนมัติ</span> <span class="badge">ผู้ร่วมโครงการ</span></li>
+        <li><span class="lead">ระบบแพลตฟอร์มการท่องเที่ยวขับเคลื่อนอัจฉริยะด้วย AI เพื่อยกระดับเศรษฐกิจฐานรากและการท่องเที่ยวกาฬสินธุ์อย่างยั่งยืน</span> <span class="badge">ผู้ร่วมโครงการ</span></li>
+        <li><span class="lead">การวิจัยและพัฒนาแพลตฟอร์มบริการการศึกษาอัจฉริยะแบบไร้รอยต่อหลายช่องทางร่วมกับตู้บริการอัตโนมัติ 24 ชั่วโมงด้วยปัญญาประดิษฐ์</span> <span class="badge">ผู้ร่วมโครงการ</span></li>
+        <li><span class="lead">การประเมินมูลค่าของสัญญาณอุปสงค์จากเสียงผู้บริโภคด้วยปัญญาประดิษฐ์ต่อการวางแผนการผลิตของวิสาหกิจชุมชนสิ่งทอพื้นเมือง</span> <span class="badge">ผู้ร่วมโครงการ</span></li>
       </ul>
     </div>
   </section>
@@ -155,30 +167,36 @@
       <div class="year">
         <div class="y">2569</div>
         <ul class="items">
-          <li><span class="role-tag">หัวหน้าโครงการ:</span> ค่ายพัฒนาทักษะด้านอินเทอร์เน็ตในทุกสิ่งและหุ่นยนต์ (IoT and Robotics Camp)</li>
-          <li><span class="role-tag">วิทยากร:</span> โครงการ Innovation For Thai Education</li>
-          <li><span class="role-tag">วิทยากร:</span> โครงการศูนย์ความเป็นเลิศทางด้านปัญญาประดิษฐ์ประยุกต์</li>
-          <li><span class="role-tag">วิทยากร:</span> โครงการพัฒนาทักษะหุ่นยนต์และปัญญาประดิษฐ์ (AI Robotics Camp)</li>
-          <li><span class="role-tag">วิทยากรและผู้จัดโครงการ:</span> ค่ายส่งเสริมทักษะสะเต็มศึกษาด้านปัญญาประดิษฐ์และวิทยาการหุ่นยนต์ (AI &amp; Robotics STEM Camp) สำหรับนักเรียนโรงเรียนทรายทองวิทยา ณ มหาวิทยาลัยกาฬสินธุ์</li>
+          <li>ค่ายพัฒนาทักษะด้านอินเทอร์เน็ตในทุกสิ่งและหุ่นยนต์ (IoT and Robotics Camp) <span class="badge is-lead">หัวหน้าโครงการ</span></li>
+          <li>โครงการ Innovation For Thai Education <span class="badge">วิทยากร</span></li>
+          <li>โครงการศูนย์ความเป็นเลิศทางด้านปัญญาประดิษฐ์ประยุกต์ <span class="badge">วิทยากร</span></li>
+          <li>โครงการพัฒนาทักษะหุ่นยนต์และปัญญาประดิษฐ์ (AI Robotics Camp) <span class="badge">วิทยากร</span></li>
+          <li>ค่ายส่งเสริมทักษะสะเต็มศึกษาด้านปัญญาประดิษฐ์และวิทยาการหุ่นยนต์ (AI &amp; Robotics STEM Camp) สำหรับนักเรียนโรงเรียนทรายทองวิทยา ณ มหาวิทยาลัยกาฬสินธุ์ <span class="badge is-lead">วิทยากรและผู้จัดโครงการ</span></li>
         </ul>
       </div>
       <div class="year">
         <div class="y">2568</div>
         <ul class="items">
-          <li><span class="role-tag">วิทยากรอบรมเชิงปฏิบัติการ:</span> หลักสูตรการประยุกต์ใช้ AI เพื่อการศึกษาและเรียนรู้ (Gen AI for Education)</li>
-          <li><span class="role-tag">วิทยากรอบรมเชิงปฏิบัติการ:</span> หลักสูตรหุ่นยนต์ AI เบื้องต้น เรียนรู้การควบคุมและการเขียนโปรแกรม (AI Robotics and Programming Basics)</li>
-          <li><span class="role-tag">วิทยากรอบรมเชิงปฏิบัติการ:</span> หลักสูตรการเรียนรู้และประยุกต์ใช้โมเดลภาษาขนาดใหญ่ (Applying Large Language Models)</li>
-          <li><span class="role-tag">วิทยากร:</span> การอบรมการออกแบบวงจรอิเล็กทรอนิกส์ด้วยคอมพิวเตอร์</li>
-          <li><span class="role-tag">วิทยากร:</span> โครงการค่ายนวัตกรรมน้อยทางด้านเทคโนโลยีและไอโอที</li>
+          <li>หลักสูตรการประยุกต์ใช้ AI เพื่อการศึกษาและเรียนรู้ (Gen AI for Education) <span class="badge">วิทยากรอบรมเชิงปฏิบัติการ</span></li>
+          <li>หลักสูตรหุ่นยนต์ AI เบื้องต้น เรียนรู้การควบคุมและการเขียนโปรแกรม (AI Robotics and Programming Basics) <span class="badge">วิทยากรอบรมเชิงปฏิบัติการ</span></li>
+          <li>หลักสูตรการเรียนรู้และประยุกต์ใช้โมเดลภาษาขนาดใหญ่ (Applying Large Language Models) <span class="badge">วิทยากรอบรมเชิงปฏิบัติการ</span></li>
+          <li>การอบรมการออกแบบวงจรอิเล็กทรอนิกส์ด้วยคอมพิวเตอร์ <span class="badge">วิทยากร</span></li>
+          <li>โครงการค่ายนวัตกรรมน้อยทางด้านเทคโนโลยีและไอโอที <span class="badge">วิทยากร</span></li>
         </ul>
       </div>
       <div class="year">
         <div class="y">2567</div>
         <ul class="items">
-          <li><span class="role-tag">วิทยากร:</span> โครงการออกแบบระบบอินเทอร์เน็ตในทุกสิ่ง (IoT) ขั้นพื้นฐาน</li>
-          <li><span class="role-tag">วิทยากร:</span> โครงการการออกแบบวงจรอิเล็กทรอนิกส์ด้วยคอมพิวเตอร์</li>
-          <li><span class="role-tag">วิทยากร:</span> หลักสูตรการนำเสนอข้อมูลด้วย Google Data Studio</li>
-          <li><span class="role-tag">วิทยากร:</span> การอบรมการประยุกต์ใช้ปัญญาประดิษฐ์และอินเทอร์เน็ตของสรรพสิ่ง (AI-IoT)</li>
+          <li>โครงการออกแบบระบบอินเทอร์เน็ตในทุกสิ่ง (IoT) ขั้นพื้นฐาน <span class="badge">วิทยากร</span></li>
+          <li>โครงการการออกแบบวงจรอิเล็กทรอนิกส์ด้วยคอมพิวเตอร์ <span class="badge">วิทยากร</span></li>
+          <li>หลักสูตรการนำเสนอข้อมูลด้วย Google Data Studio <span class="badge">วิทยากร</span></li>
+          <li>การอบรมการประยุกต์ใช้ปัญญาประดิษฐ์และอินเทอร์เน็ตของสรรพสิ่ง (AI-IoT) <span class="badge">วิทยากร</span></li>
+        </ul>
+      </div>
+      <div class="year">
+        <div class="y">2566</div>
+        <ul class="items">
+          <li>เข้าร่วมโครงการแข่งขันเทคโนโลยีนวัตกรรมหุ่นยนต์ ปัญญาประดิษฐ์และอินเทอร์เน็ตของสรรพสิ่ง ประจำปี 2566 <span class="badge is-lead">หัวหน้าทีม</span></li>
         </ul>
       </div>
     </div>

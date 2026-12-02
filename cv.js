@@ -1,8 +1,9 @@
-// CV page motion: scroll reveal, staggered items, metric count-up, scroll progress.
+// CV page motion: scroll reveal, staggered items, section-nav highlight, scroll progress.
 // Content is fully visible without this script (the "js" class gates the hidden state).
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasIO = "IntersectionObserver" in window;
 
   // Stagger index for header contact rows
   document.querySelectorAll(".contact li").forEach(function (el, i) {
@@ -14,7 +15,7 @@
   sections.forEach(function (sec) {
     sec.classList.add("reveal");
     var items = sec.querySelectorAll(
-      ".body > p, .body > h3, .edu, .metric, ul.items > li, ol.pubs > li, dl.skills > div, .year"
+      ".body > p, .body > h3, .edu, ul.items > li, ol.pubs > li, dl.skills > div, .year"
     );
     var i = 0;
     items.forEach(function (el) {
@@ -29,31 +30,11 @@
     });
   });
 
-  // Count-up for citation metrics
-  function countUp(el) {
-    var target = parseInt(el.getAttribute("data-target") || el.textContent, 10);
-    if (isNaN(target) || reduce) { el.textContent = target; return; }
-    var start = null, dur = 1100;
-    function step(t) {
-      if (start === null) start = t;
-      var p = Math.min((t - start) / dur, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var metrics = document.querySelectorAll(".metric .n");
-  metrics.forEach(function (el) { el.setAttribute("data-target", el.textContent.trim()); });
+  function show(sec) { sec.classList.add("in"); }
 
-  function show(sec) {
-    sec.classList.add("in");
-    if (sec.id === "publications") metrics.forEach(countUp);
-  }
-
-  if (!("IntersectionObserver" in window) || reduce) {
+  if (!hasIO || reduce) {
     sections.forEach(show);
   } else {
-    metrics.forEach(function (el) { el.textContent = "0"; });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
@@ -62,10 +43,32 @@
     sections.forEach(function (sec) { io.observe(sec); });
   }
 
+  // Section nav: highlight the section currently in the middle of the viewport
+  var navLinks = {};
+  document.querySelectorAll(".secnav a").forEach(function (a) {
+    navLinks[a.hash.slice(1)] = a;
+  });
+  function setActive(id) {
+    for (var k in navLinks) navLinks[k].classList.toggle("active", k === id);
+    var a = navLinks[id];
+    if (a && a.scrollIntoView && a.parentElement.scrollWidth > a.parentElement.clientWidth) {
+      // keep the active tab visible in the horizontally scrolling mobile nav
+      var nav = a.parentElement;
+      nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    }
+  }
+  if (hasIO) {
+    var nio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) setActive(e.target.id);
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    sections.forEach(function (sec) { nio.observe(sec); });
+  }
+
   // Before printing, show everything immediately
   window.addEventListener("beforeprint", function () {
-    sections.forEach(function (sec) { sec.classList.add("in"); });
-    metrics.forEach(function (el) { el.textContent = el.getAttribute("data-target"); });
+    sections.forEach(show);
   });
 
   // Scroll progress bar
