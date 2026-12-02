@@ -90,9 +90,12 @@ a:hover { text-decoration: underline; }
 }
 .secnav::-webkit-scrollbar { display: none; }
 .toolbar .secnav a {
-  border: 0; background: none; padding: 8px 10px; white-space: nowrap; flex: none;
-  color: var(--ink-2); border-radius: 4px;
+  border: 0; background: none; padding: 7px 8px; white-space: nowrap; flex: none;
+  color: var(--ink-2); border-radius: 4px; gap: 5px; font-size: 12.5px;
 }
+.toolbar .secnav a .ico { width: 14px; height: 14px; vertical-align: 0; opacity: .78; }
+.toolbar .secnav a:hover .ico,
+.toolbar .secnav a.active .ico { opacity: 1; }
 @media (hover: hover) { .toolbar .secnav a:hover { background: var(--paper); } }
 .toolbar .secnav a.active { color: var(--accent); background: var(--accent-soft); }
 .tb-actions { display: flex; gap: 8px; flex: none; align-items: center; }
@@ -301,7 +304,7 @@ footer {
   .toolbar .print-btn { padding: 8px 10px; }
   .toolbar .print-btn .btn-label { display: none; }
   .toolbar .print-btn .ico { margin-right: 0; }
-  .toolbar .secnav a { padding: 8px; font-size: 13px; }
+  .toolbar .secnav a { padding: 7px 8px; font-size: 12.5px; }
   header h1 { font-size: 28px; }
   .hero { flex-direction: row; align-items: flex-start; gap: 16px; }
   .avatar img { width: 76px; height: 76px; border-width: 3px; }
@@ -326,44 +329,58 @@ footer {
     --accent:#0f6b5c; --accent-soft:#eef5f3; --accent-border:#0f6b5c;
     color-scheme: light;
   }
-  body { font-size: 10.5pt; line-height: 1.55; }
-  .contact { grid-template-columns: 1fr 1fr; }
-  .year { grid-template-columns: 56px 1fr; gap: 12px; }
+  body { font-size: 14pt; line-height: 1.55; }
+  header .eyebrow { font-size: 12pt; margin-bottom: 6pt; }
+  header h1 { font-size: 22pt; }
+  header h1 .en { font-size: 16pt; }
+  header .role { font-size: 14pt; margin-top: 10pt; max-width: none; }
+  .contact { grid-template-columns: 1fr 1fr; gap: 5pt 20pt; font-size: 13pt; margin-top: 14pt; padding-top: 12pt; }
+  .contact .k { flex: 0 0 84pt; }
+  .year { grid-template-columns: 56pt 1fr; gap: 12pt; margin-bottom: 12pt; }
+  .year > .y { font-size: 14pt; line-height: 1.55; }
   .toolbar, .copy-btn, .to-top { display: none !important; }
   .page { margin: 0; padding: 0; border: 0; max-width: none; }
-  /* block + float instead of grid so long sections can split across pages */
-  section { display: block; break-inside: auto; padding: 14px 0; }
-  header + section { margin-top: 20px; }
+  /* stacked full-width headings so 14pt body / 16pt headings breathe on A4 */
+  section { display: block; break-inside: auto; padding: 12pt 0; }
+  header + section { margin-top: 14pt; }
   footer { display: none; }  /* name is already in the header; saves a near-empty last page */
-  h3 { margin: 16px 0 6px; }
-  section::after { content: ""; display: block; clear: both; }
-  section > h2 { float: left; width: 150px; }
-  section > .body { margin-left: 170px; }
-  section > h2 { break-after: avoid; }
+  h3 { font-size: 15pt; margin: 12pt 0 6pt; }
+  section > h2 { float: none; width: auto; position: static; font-size: 16pt; margin: 0 0 8pt; break-after: avoid; }
+  section > h2 .ico { width: 15pt; height: 15pt; margin-right: 6pt; vertical-align: -2.5pt; }
+  section > h2 small { display: inline; margin-left: 8pt; font-size: 11pt; }
+  section > .body { margin-left: 0; }
+  ul.items > li { padding-left: 15pt; margin-bottom: 6pt; }
+  ol.pubs li { font-size: 14pt; padding-left: 32pt; margin-bottom: 10pt; }
+  ol.pubs li::before { font-size: 12.5pt; line-height: 1.55; }
   ol.pubs li, .edu, ul.items > li { break-inside: avoid; }
+  .edu { margin-bottom: 10pt; }
+  .edu .yr { font-size: 13pt; }
   .year { break-inside: auto; }
   .year > .y { break-after: avoid; }
   ul.items > li::before, .js .reveal > h2::after, .badge, .cite, .doi { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   :root[data-theme="dark"] .badge.is-lead { color: #fff; }
-  section > h2 { position: static; }
-  .contact a[href*="scholar"]::after { content: " (scholar.google.com/citations?user=2rlWWAEAAAAJ)"; font-size: 9pt; color: var(--ink-3); }
+  .badge { font-size: 11.5pt; padding: 0 7pt; }
+  .cite { font-size: 11.5pt; }
+  .contact a[href*="scholar"]::after { content: " (scholar.google.com/citations?user=2rlWWAEAAAAJ)"; font-size: 10.5pt; color: var(--ink-3); }
   a { color: inherit; }
-  .doi { border: 0; padding: 0; color: var(--ink-3); font-size: 8.5pt; }
+  .doi { border: 0; padding: 0; color: var(--ink-3); font-size: 11pt; }
   .doi .ico { display: none; }
   .doi::after { content: ": " attr(data-doi); }
-  dl.skills { gap: 11px; }
+  dl.skills { gap: 10pt; }
   dl.skills > div { break-inside: avoid; }
-  dl.skills dd { margin-top: 5px; }
-  .tags { gap: 5px; }
+  dl.skills dt { font-size: 14.5pt; }
+  dl.skills dt .ico { width: 13pt; height: 13pt; }
+  dl.skills dd { margin-top: 5pt; }
+  .tags { gap: 5pt; }
   .tags li {
-    font-size: 9pt; line-height: 1.4; background: transparent;
-    padding: 1.5px 7px 1.5px 5.5px; gap: 4.5px; border-radius: 3px;
+    font-size: 12pt; line-height: 1.4; background: transparent;
+    padding: 2pt 7pt 2pt 5.5pt; gap: 5pt; border-radius: 3px;
   }
-  .tags .ico { width: 11px; height: 11px; color: var(--ink-2); opacity: .88; }
-  .tags .ico-brand { width: 10.5px; height: 10.5px; color: var(--ink-2); opacity: .78; }
-  .tags .ico-brand.is-wide { width: 12.5px; height: 12.5px; }
-  .note { font-size: 9pt; margin-top: 6px; }
-  .note .ico { width: 11.5px; height: 11.5px; }
+  .tags .ico { width: 11pt; height: 11pt; color: var(--ink-2); opacity: .88; }
+  .tags .ico-brand { width: 10.5pt; height: 10.5pt; color: var(--ink-2); opacity: .78; }
+  .tags .ico-brand.is-wide { width: 12.5pt; height: 12.5pt; }
+  .note { font-size: 12.5pt; margin-top: 6pt; }
+  .note .ico { width: 12pt; height: 12pt; }
 }
 
 /* ───────── motion ───────── */
